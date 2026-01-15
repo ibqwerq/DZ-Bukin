@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capital-country-app
+  labels:
+    app: capital-country
+    student: "Bukin_Ivan"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: capital-country-app
+  template:
+    metadata:
+      labels:
+        app: capital-country-app
+        hostname: "DESKTOP-HJ3ER8U"
+    spec:
+      containers:
+      - name: capital-country-container
+        image: capital-country-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000 
+        env:
+        - name: HOSTNAME
+          value: "DESKTOP-HJ3ER8U"
+        - name: STUDENT_NAME
+          value: "Bukin Ivan"
+        - name: PORT
+          value: "5000"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 5000  
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 5000  
+          initialDelaySeconds: 15
+          periodSeconds: 20

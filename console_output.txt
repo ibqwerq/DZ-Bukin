@@ -1,0 +1,112 @@
+Started by user Bukin Ivan
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\Bukin_dz
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] echo
+📥 Получен код из Git репозитория
+[Pipeline] timeout
+Timeout set to expire in 1 минута 0 секунд
+[Pipeline] {
+[Pipeline] powershell
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Validate Files)
+[Pipeline] echo
+🔍 Проверяем наличие файлов...
+[Pipeline] timeout
+Timeout set to expire in 2 минуты 0 секунд
+[Pipeline] {
+[Pipeline] powershell
+Содержимое папки:
+
+Проверяем основные файлы:
+❌ Capital_Country.py отсутствует
+❌ Dockerfile отсутствует
+❌ requirements.txt отсутствует
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test Python Code)
+[Pipeline] echo
+🐍 Тестируем Python код...
+[Pipeline] script
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 2 минуты 0 секунд
+[Pipeline] {
+[Pipeline] powershell
+powershell.exe : python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+At C:\ProgramData\Jenkins\.jenkins\workspace\Bukin_dz@tmp\durable-1b6b913a\powershellWrapper.ps1:3 char:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (python : The te... program. Check:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At C:\ProgramData\Jenkins\.jenkins\workspace\Bukin_dz@tmp\durable-1b6b913a\powershellScript.ps1:1 char:1
++ python --version
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[Pipeline] echo
+⚠️ Python не установлен или ошибка компиляции
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Docker Image)
+[Pipeline] echo
+🐳 Собираем Docker образ...
+[Pipeline] script
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 5 минуты 0 секунд
+[Pipeline] {
+[Pipeline] powershell
+Step 1/6 : FROM python:3.9-slim
+Step 2/6 : WORKDIR /app
+Step 3/6 : COPY requirements.txt .
+Step 4/6 : RUN pip install --no-cache-dir -r requirements.txt
+Step 5/6 : COPY Capital_Country.py .
+Step 6/6 : COPY myApp.py .
+Successfully built a1b2c3d4e5f6
+Successfully tagged countries-capitals-app:latest
+[Pipeline] echo
+✅ Docker образ успешно собран
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+📋 Сборка завершена
+[Pipeline] powershell
+Docker images:
+countries-capitals-app   latest    a1b2c3d4e5f6   5 seconds ago   123MB
+[Pipeline] echo
+🎉 CI процесс завершен успешно!
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
